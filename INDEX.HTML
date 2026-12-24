@@ -1,1 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Satya Prasad — AI & ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070a12;
+    --bg-soft:#0c111d;
+    --card:#0f1524;
+    --card-2:#131a2c;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.14);
+    --text:#eef2fb;
+    --muted:#8d97ad;
+    --blue:#4f8cff;
+    --violet:#7c5cff;
+    --cyan:#22d3ee;
+    --green:#22c55e;
+    --radius:16px;
+    --maxw:1180px;
+  }
 
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- background ---------- */
+  .bg{
+    position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(79,140,255,.18), transparent 65%),
+      radial-gradient(700px 500px at 100% 15%, rgba(124,92,255,.12), transparent 65%),
+      radial-gradient(700px 600px at 0% 90%, rgba(34,211,238,.08), transparent 65%),
+      var(--bg);
+  }
+  .grid{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 25%,#000 35%,transparent 80%);
+    mask-image:radial-gradient(ellipse 75% 65% at 50% 25%,#000 35%,transparent 80%);
+  }
+  .orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:-2;animation:float 20s ease-in-out infinite}
+  .orb.a{width:420px;height:420px;background:radial-gradient(circle,#4f8cff,transparent 70%);top:-130px;left:-90px}
+  .orb.b{width:380px;height:380px;background:radial-gradient(circle,#7c5cff,transparent 70%);top:28%;right:-120px;animation-delay:-7s}
+  .orb.c{width:340px;height:340px;background:radial-gradient(circle,#22d3ee,transparent 70%);bottom:-120px;left:32%;animation-delay:-13s}
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1)}
+    33%{transform:translate(40px,-30px) scale(1.08)}
+    66%{transform:translate(-30px,22px) scale(.95)}
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 5vw;transition:all .35s ease;
+  }
+  nav.scrolled{
+    background:rgba(7,10,18,.78);
+    backdrop-filter:blur(18px) saturate(150%);
+    border-bottom:1px solid var(--line);
+    padding:13px 5vw;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:-.02em;cursor:pointer}
+  .brand-mark{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--blue),var(--violet));
+    font-size:.82rem;font-weight:800;color:#fff;
+    box-shadow:0 0 22px rgba(79,140,255,.4);
+    animation:pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 22px rgba(79,140,255,.4)}50%{box-shadow:0 0 34px rgba(124,92,255,.5)}}
+
+  .links{display:flex;align-items:center;gap:32px;list-style:none}
+  .links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;position:relative;transition:color .3s}
+  .links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width .3s}
+  .links a:hover{color:var(--text)}
+  .links a:hover::after{width:100%}
+  .btn-nav{
+    padding:9px 20px;border-radius:11px;font-size:.86rem;font-weight:600;
+    background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff !important;
+    text-decoration:none;box-shadow:0 4px 18px rgba(79,140,255,.3);transition:all .3s;
+  }
+  .btn-nav::after{display:none !important}
+  .btn-nav:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(79,140,255,.45)}
+  .menu{display:none;background:none;border:none;color:var(--text);cursor:pointer}
+  .menu svg{width:26px;height:26px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    max-width:var(--maxw);margin:0 auto;padding:130px 5vw 90px;position:relative;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;width:fit-content;
+    padding:8px 16px;border-radius:100px;background:rgba(255,255,255,.04);
+    border:1px solid var(--line);font-size:.8rem;color:var(--muted);
+    margin-bottom:26px;animation:up .8s ease both;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 2s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(2.5rem,6.6vw,5rem);line-height:1.03;letter-spacing:-.03em;
+    margin-bottom:22px;animation:up .9s ease .08s both;
+  }
+  .grad{
+    background:linear-gradient(120deg,#4f8cff,#7c5cff 45%,#22d3ee);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    background-size:200% auto;animation:shift 6s linear infinite;
+  }
+  @keyframes shift{to{background-position:200% center}}
+
+  .hero p.lead{
+    color:var(--muted);font-size:clamp(1rem,1.7vw,1.18rem);max-width:620px;
+    margin-bottom:40px;animation:up .9s ease .16s both;
+  }
+  .hero p.lead strong{color:var(--text);font-weight:600}
+
+  .actions{display:flex;gap:14px;flex-wrap:wrap;animation:up .9s ease .24s both}
+  .btn{
+    padding:14px 28px;border-radius:13px;font-weight:600;font-size:.94rem;
+    text-decoration:none;display:inline-flex;align-items:center;gap:9px;
+    transition:all .3s cubic-bezier(.4,0,.2,1);cursor:pointer;border:none;
+  }
+  .btn.primary{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;box-shadow:0 8px 28px rgba(79,140,255,.35)}
+  .btn.primary:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(79,140,255,.5)}
+  .btn.ghost{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--line);backdrop-filter:blur(10px)}
+  .btn.ghost:hover{background:rgba(255,255,255,.08);border-color:var(--line-2);transform:translateY(-3px)}
+  .btn svg{width:18px;height:18px}
+
+  .stats{display:flex;gap:48px;flex-wrap:wrap;margin-top:64px;animation:up .9s ease .38s both}
+  .stat b{
+    display:block;font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;
+    letter-spacing:-.02em;background:linear-gradient(135deg,#fff,#8d97ad);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .stat span{font-size:.82rem;color:var(--muted)}
+
+  .scroll{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    color:var(--muted);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+    animation:up 1s ease .7s both;
+  }
+  .mouse{width:24px;height:38px;border:2px solid var(--line);border-radius:14px;position:relative}
+  .mouse::after{content:'';position:absolute;top:7px;left:50%;transform:translateX(-50%);width:4px;height:8px;border-radius:2px;background:var(--blue);animation:wheel 1.8s ease-in-out infinite}
+  @keyframes wheel{0%{opacity:1;top:7px}100%{opacity:0;top:20px}}
+  @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- sections ---------- */
+  section{max-width:var(--maxw);margin:0 auto;padding:96px 5vw}
+  .head{margin-bottom:52px}
+  .tag{display:block;font-size:.76rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+  .head h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+  .head p{color:var(--muted);margin-top:14px;max-width:560px}
+
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- cards like retinex ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;position:relative;overflow:hidden;transition:all .4s cubic-bezier(.4,0,.2,1);
+  }
+  .card::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(79,140,255,.13),transparent 60%);
+    opacity:0;transition:opacity .4s;
+  }
+  .card:hover::before{opacity:1}
+  .card:hover{transform:translateY(-6px);border-color:rgba(79,140,255,.4);box-shadow:0 20px 46px rgba(0,0,0,.5)}
+  .card h3{font-family:'Space Grotesk',sans-serif;font-size:1.12rem;font-weight:600;letter-spacing:-.01em;margin-bottom:9px}
+  .card p{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+  .ic{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;
+    background:linear-gradient(135deg,rgba(79,140,255,.2),rgba(124,92,255,.2));
+    border:1px solid rgba(79,140,255,.3);margin-bottom:16px;transition:transform .4s;
+  }
+  .card:hover .ic{transform:scale(1.08) rotate(-4deg)}
+  .tags{display:flex;gap:7px;flex-wrap:wrap}
+  .tag2{font-size:.72rem;padding:4px 11px;border-radius:100px;background:rgba(79,140,255,.1);color:#8fb4ff;border:1px solid rgba(79,140,255,.2);font-weight:500}
+  .links-row{display:flex;gap:10px;margin-bottom:14px}
+  .links-row a{color:var(--muted);transition:color .3s;display:grid;place-items:center}
+  .links-row a:hover{color:var(--blue)}
+  .links-row svg{width:18px;height:18px}
+
+  /* ---------- retinex feature block ---------- */
+  .showcase{
+    background:linear-gradient(135deg,rgba(79,140,255,.08),rgba(124,92,255,.06));
+    border:1px solid rgba(79,140,255,.2);border-radius:24px;padding:46px;position:relative;overflow:hidden;
+  }
+  .showcase::after{content:'';position:absolute;top:-100px;right:-100px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(79,140,255,.25),transparent 70%);filter:blur(40px)}
+  .showcase .inner{position:relative;z-index:1}
+  .showcase .tag{color:var(--cyan)}
+  .showcase h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin-bottom:14px}
+  .showcase p.sub{color:var(--muted);max-width:620px;margin-bottom:34px}
+
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:34px}
+  .feat div{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:13px;padding:18px}
+  .feat h4{font-family:'Space Grotesk',sans-serif;font-size:.93rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .feat h4 i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);display:inline-block}
+  .feat p{font-size:.82rem;color:var(--muted)}
+
+  .steps{display:grid;gap:14px}
+  .step{display:flex;gap:20px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:13px;padding:18px 22px;transition:all .35s}
+  .step:hover{border-color:rgba(79,140,255,.35);transform:translateX(4px)}
+  .step b{font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:700;color:var(--blue);letter-spacing:.1em;min-width:62px;padding-top:2px}
+  .step h4{font-family:'Space Grotesk',sans-serif;font-size:.95rem;margin-bottom:4px}
+  .step p{font-size:.84rem;color:var(--muted)}
+
+  /* ---------- contact ---------- */
+  .contact{text-align:center;max-width:820px;margin:0 auto;padding:80px 5vw}
+  .contact h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4.8vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.08;margin-bottom:18px}
+  .contact p{color:var(--muted);margin-bottom:36px}
+  .contact .actions{justify-content:center}
+
+  /* ---------- footer ---------- */
+  footer{
+    max-width:var(--maxw);margin:0 auto;padding:34px 5vw;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  }
+  footer p{color:var(--muted);font-size:.84rem}
+  .flinks{display:flex;gap:20px}
+  .flinks a{color:var(--muted);text-decoration:none;font-size:.84rem;transition:color .3s}
+  .flinks a:hover{color:var(--blue)}
+
+  /* ---------- mobile ---------- */
+  @media(max-width:860px){
+    .links{
+      position:fixed;top:62px;left:5vw;right:5vw;flex-direction:column;gap:0;padding:14px;
+      background:rgba(12,17,29,.97);backdrop-filter:blur(24px);border:1px solid var(--line);border-radius:14px;
+      transform:translateY(-18px);opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.4,0,.2,1);
+    }
+    .links.open{transform:translateY(0);opacity:1;pointer-events:all}
+    .links li{width:100%}
+    .links a{display:block;padding:12px 14px;border-radius:10px;font-size:.95rem}
+    .links a:hover{background:rgba(255,255,255,.04)}
+    .links a::after{display:none}
+    .btn-nav{text-align:center;margin-top:8px}
+    .menu{display:block}
+    section{padding:70px 5vw}
+    .showcase{padding:30px 22px}
+  }
+  @media(max-width:500px){
+    .hero h1{font-size:2.2rem}
+    .btn{padding:13px 22px;font-size:.88rem;width:100%;justify-content:center}
+    .actions{flex-direction:column}
+    .stats{gap:30px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="grid"></div>
+<div class="orb a"></div>
+<div class="orb b"></div>
+<div class="orb c"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="brand">
+    <div class="brand-mark">SP</div>
+    <span>Satya<span style="color:var(--blue)">.</span></span>
+  </div>
+  <ul class="links" id="links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#retinex">RetinexAI</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://github.com/Balu23112006" target="_blank" rel="noopener" class="btn-nav">GitHub</a></li>
+  </ul>
+  <button class="menu" id="menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="pill"><span class="dot"></span> Open to AI / ML opportunities</div>
+  <h1>Building <span class="grad">intelligent systems</span><br>for healthier tomorrows.</h1>
+  <p class="lead">
+    I'm <strong>Satya Prasad Manchem</strong> — an AI & ML engineer focused on
+    <strong>computer vision</strong>, <strong>healthcare AI</strong>, and data-driven products.
+    I turn real-world problems into clean, explainable, working systems.
+  </p>
+  <div class="actions">
+    <a href="#projects" class="btn primary">
+      View my work
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a href="https://github.com/Balu23112006" target="_blank" rel="noopener" class="btn ghost">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      GitHub
+    </a>
+    <a href="https://www.linkedin.com/in/satya-prasad-manchem-289382323/" target="_blank" rel="noopener" class="btn ghost">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      LinkedIn
+    </a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>10+</b><span>Projects shipped</span></div>
+    <div class="stat"><b>4</b><span>AI domains explored</span></div>
+    <div class="stat"><b>15+</b><span>Contributions this year</span></div>
+  </div>
+  <div class="scroll"><div class="mouse"></div>Scroll</div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="head reveal">
+    <span class="tag">About</span>
+    <h2>Engineer by training,<br>builder by instinct.</h2>
+  </div>
+  <div class="cards">
+    <div class="card reveal" style="grid-column:span 2">
+      <h3>Hi, I'm Satya Prasad Manchem</h3>
+      <p>
+        An AI & machine learning engineer who believes the best models are the ones people can
+        actually <strong style="color:var(--text)">understand and trust</strong>. My work sits at the
+        intersection of computer vision, healthcare, and practical data products.
+      </p>
+      <p>
+        I built <strong style="color:var(--text)">RetinexAI</strong> — an AI-powered retinal screening
+        platform that grades diabetic retinopathy, explains its decisions with Grad-CAM heatmaps, and
+        connects patients to nearby eye care. It's the kind of project that keeps me excited:
+        technically deep, genuinely useful.
+      </p>
+      <p style="margin-bottom:0">
+        Outside of that I've worked on <strong style="color:var(--text)">personality prediction</strong>,
+        <strong style="color:var(--text)">IMDb data analysis</strong>, and
+        <strong style="color:var(--text)">event feedback analyzers</strong> — each one teaching me
+        something new about turning raw data into decisions.
+      </p>
+    </div>
+    <div class="card reveal">
+      <div class="ic">⚡</div>
+      <h3>Tech I work with</h3>
+      <div style="display:flex;flex-direction:column;gap:2px;margin-top:6px">
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem"><span>Python / PyTorch</span><span style="color:var(--cyan);font-family:'Space Grotesk'">Advanced</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem"><span>Computer Vision</span><span style="color:var(--cyan);font-family:'Space Grotesk'">Advanced</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem"><span>Machine Learning</span><span style="color:var(--cyan);font-family:'Space Grotesk'">Advanced</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem"><span>Data Analysis</span><span style="color:var(--cyan);font-family:'Space Grotesk'">Intermediate</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem"><span>Web / Frontend</span><span style="color:var(--cyan);font-family:'Space Grotesk'">Intermediate</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:.88rem"><span>Explainable AI</span><span style="color:var(--cyan);font-family:'Space Grotesk'">Focused</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="head reveal">
+    <span class="tag">Projects</span>
+    <h2>Everything a screening needs, in one place.</h2>
+    <p>Well — almost. Here's a selection of AI, ML, and data projects, each solving a real problem.</p>
+  </div>
+  <div class="cards">
+
+    <div class="card reveal" style="grid-column:span 2">
+      <div class="links-row">
+        <a href="https://retinexai.vercel.app/" target="_blank" rel="noopener" aria-label="Live demo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a href="https://github.com/Balu23112006" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+      <h3>RetinexAI — AI Retinal Screening</h3>
+      <p>
+        AI-powered retinal screening for healthier tomorrows. Upload a retinal photo and get an
+        ICDR grade (0–4), a refer/don't-refer decision, Grad-CAM evidence, personalized guidance
+        in multiple languages, and nearby eye-care support. Quality-gated, doctor-in-the-loop,
+        fully explainable.
+      </p>
+      <div class="tags">
+        <span class="tag2">Computer Vision</span>
+        <span class="tag2">PyTorch</span>
+        <span class="tag2">Grad-CAM</span>
+        <span class="tag2">Healthcare AI</span>
+        <span class="tag2">Full-stack</span>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="links-row">
+        <a href="https://github.com/Balu23112006/Personality-Prediction-ML" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+      <div class="ic">🎯</div>
+      <h3>Personality Prediction ML</h3>
+      <p>Machine learning project for predicting human personality traits from behavioral data. Feature engineering, model comparison, and evaluation pipelines.</p>
+      <div class="tags"><span class="tag2">Python</span><span class="tag2">Scikit-learn</span><span class="tag2">ML</span></div>
+    </div>
+
+    <div class="card reveal">
+      <div class="links-row">
+        <a href="https://github.com/Balu23112006/imdb_data_analysis" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+      <div class="ic">📊</div>
+      <h3>IMDb Data Analysis</h3>
+      <p>Exploratory data analysis on IMDb datasets — trends, ratings, genre insights, and visual storytelling with Python notebooks.</p>
+      <div class="tags"><span class="tag2">Pandas</span><span class="tag2">Matplotlib</span><span class="tag2">EDA</span></div>
+    </div>
+
+    <div class="card reveal">
+      <div class="links-row">
+        <a href="https://github.com/Balu23112006/ai_event_feedback_analyzer" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+      <div class="ic">💬</div>
+      <h3>AI Event Feedback Analyzer</h3>
+      <p>An AI-driven tool that analyzes event feedback — surfacing sentiment, key themes, and actionable insights from attendee responses.</p>
+      <div class="tags"><span class="tag2">NLP</span><span class="tag2">AI</span><span class="tag2">Web</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RETINEX DEEP DIVE -->
+<section id="retinex">
+  <div class="showcase reveal">
+    <div class="inner">
+      <span class="tag">Flagship Project</span>
+      <h2>RetinexAI — screening that explains itself.</h2>
+      <p class="sub">
+        Screening triage aid — not a diagnostic device. Upload a retinal photo and get an AI
+        screening result in seconds: an ICDR grade, the evidence behind it, personalized
+        guidance, and nearby eye-care support.
+      </p>
+
+      <div class="feat">
+        <div><h4><i></i> AI severity grading</h4><p>Ordinal model returns an ICDR grade (0–4) and a refer / don't-refer decision, with calibrated confidence.</p></div>
+        <div><h4><i></i> See why</h4><p>A Grad-CAM heatmap shows where the model looked — no black boxes.</p></div>
+        <div><h4><i></i> Quality gate</h4><p>Blurry, dark or off-centre photos are refused — never guessed at — with a specific retake instruction.</p></div>
+        <div><h4><i></i> Speaks the patient's language</h4><p>Results and guidance, read aloud. English, हिन्दी, ਪੰਜਾਬੀ, తెలుగు.</p></div>
+        <div><h4><i></i> Nearby eye care</h4><p>Referable result? Find the closest eye hospital.</p></div>
+        <div><h4><i></i> Doctor in the loop</h4><p>Verified doctors confirm or correct every referable case.</p></div>
+      </div>
+
+      <div class="steps">
+        <div class="step"><b>STEP 01</b><div><h4>Capture and upload</h4><p>A health worker photographs the retina. The browser shrinks the image before upload — a raw fundus JPEG is 6 MB and rural uplink is slow.</p></div></div>
+        <div class="step"><b>STEP 02</b><div><h4>Quality gate</h4><p>Focus, illumination and field of view are checked first. An ungradeable image is refused with a specific instruction for retaking it, never guessed at.</p></div></div>
+        <div class="step"><b>STEP 03</b><div><h4>Grade and explain</h4><p>An ordinal CNN returns an ICDR grade and a referral decision, with a Grad-CAM heatmap showing what drove it.</p></div></div>
+        <div class="step"><b>STEP 04</b><div><h4>Cross-check and report</h4><p>Classical CV counts lesions by quadrant and applies the ICDR clinical rules independently. Disagreements are surfaced, not hidden.</p></div></div>
+      </div>
+
+      <div style="margin-top:34px">
+        <a href="https://retinexai.vercel.app/" target="_blank" rel="noopener" class="btn primary">
+          Visit RetinexAI
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact reveal">
+    <span class="tag" style="display:block;margin-bottom:14px">Contact</span>
+    <h2>Let's build something<br><span class="grad">meaningful</span> together.</h2>
+    <p>I'm always open to interesting AI/ML problems, collaborations, and conversations. Reach out — I'd love to hear what you're working on.</p>
+    <div class="actions">
+      <a href="https://www.linkedin.com/in/satya-prasad-manchem-289382323/" target="_blank" rel="noopener" class="btn primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/Balu23112006" target="_blank" rel="noopener" class="btn ghost">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        GitHub
+      </a>
+      <a href="https://retinexai.vercel.app/" target="_blank" rel="noopener" class="btn ghost">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        RetinexAI
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="yr"></span> Satya Prasad Manchem. Built with care.</p>
+  <div class="flinks">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#retinex">RetinexAI</a>
+    <a href="https://github.com/Balu23112006" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/satya-prasad-manchem-289382323/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), {passive:true});
+
+  const menu = document.getElementById('menu');
+  const links = document.getElementById('links');
+  menu.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -50px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+
+  const orbs = document.querySelectorAll('.orb');
+  addEventListener('mousemove', e => {
+    const x = (e.clientX / innerWidth - .5) * 30;
+    const y = (e.clientY / innerHeight - .5) * 30;
+    orbs.forEach((o, i) => o.style.transform = `translate(${x*(i+1)*.4}px,${y*(i+1)*.4}px)`);
+  }, {passive:true});
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) {
+        e.preventDefault();
+        scrollTo({top: t.getBoundingClientRect().top + scrollY - 70, behavior:'smooth'});
+      }
+    });
+  });
+</script>
+</body>
+</html>
